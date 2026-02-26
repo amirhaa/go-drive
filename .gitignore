@@ -1,0 +1,12 @@
+# Binaries
+*.exe
+*-redist
+
+# Workspace local settings (optional - some prefer to commit go.work)
+# go.work.sum 
+
+# OS generated files
+.DS_Store
+
+vendor
+.env

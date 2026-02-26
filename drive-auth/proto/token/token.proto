@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package token;
+
+option go_package = "internal/grpc/pb/token";
+
+
+message ValidateRequest {
+    string token = 1;
+}
+
+message ValidateResponse {
+    bool ok = 1;
+    string uuid = 2;
+}
+
+message RefreshRequest {
+    string refresh_token = 1;
+}
+
+message RefreshResponse {
+    string token = 1;
+    string refresh_token = 2;
+}
+
+//
+service TokenService {
+    //
+    rpc Validate(ValidateRequest) returns (ValidateResponse);
+    //
+    rpc Refresh(RefreshRequest) returns (RefreshResponse);
+}
